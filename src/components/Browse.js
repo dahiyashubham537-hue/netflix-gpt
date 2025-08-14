@@ -1,21 +1,17 @@
 import { useEffect } from "react";
 import { API_Options } from "../utils/constant";
 import Header from "./Header";
+import { useDispatch } from "react-redux";
+import { addNowPlayingMovies } from "../utils/movieSlice";
+import MainContent from "./MainContent";
+import useNowPlayingMovies from "../hooks/useNowPlayingMovies";
 
 const Browse = () => {
-  const getNowPlayingMovies = async () => {
-    const data = await fetch(
-      "https://cors-anywhere.herokuapp.com/https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1",
-      API_Options
-    );
-    const json = await data.json();
-  };
-  useEffect(() => {
-    getNowPlayingMovies();
-  }, []);
+  useNowPlayingMovies();
   return (
     <div>
       <Header />
+      <MainContent />
     </div>
   );
 };
